@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>عملات TikTok</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{background-color:#f1f1f2;color:#161823;display:flex;justify-content:center}
+.container{width:100%;max-width:480px;background:#f1f1f2;min-height:100vh;padding-bottom:80px;position:relative}
+.header{background:white;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;font-weight:bold;font-size:17px;border-bottom:1px solid #e1e1e2;position:sticky;top:0;z-index:10}
+.header .icons{display:flex;gap:15px;font-size:20px;color:#161823}
+.header .title{display:flex;align-items:center;gap:8px;font-size:18px}
+.tiktok-logo{color:#FE2C55;font-weight:900;font-size:20px;letter-spacing:-1px}
+.profile-card{background:white;margin:12px;padding:15px;border-radius:12px;position:relative}
+.secure-badge{background:#e8f7f0;color:#00a862;font-size:11px;padding:4px 8px;border-radius:10px;display:inline-flex;align-items:center;gap:4px;margin-bottom:10px;font-weight:bold}
+.profile-info{display:flex;align-items:center;justify-content:space-between}
+.user-details{display:flex;align-items:center;gap:10px}
+.avatar{width:50px;height:50px;border-radius:50%;background:#e1e1e2;display:flex;justify-content:center;align-items:center;font-size:25px}
+.username{font-weight:bold;font-size:16px}
+.invite{font-size:12px;color:#666;margin-top:4px}
+.coin-balance{display:flex;align-items:center;gap:5px;background:#f8f8f8;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:14px}
+.user-input-box{background:white;margin:12px;padding:15px;border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.user-input-box label{font-size:13px;color:#666;font-weight:bold}
+.user-input-box input{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:15px;outline:none;text-align:center}
+.recharge-section{background:white;margin:12px;padding:15px;border-radius:12px}
+.section-title{font-size:15px;font-weight:bold;margin-bottom:10px}
+.info-text{font-size:12px;color:#FE2C55;margin-bottom:15px;display:flex;align-items:center;gap:5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.package{background:#f8f8f8;border:1.5px solid transparent;border-radius:10px;padding:15px 5px;text-align:center;cursor:pointer;transition:0.2s}
+.package.selected{background:#fff0f3;border-color:#FE2C55}
+.pkg-amount{font-size:18px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:4px}
+.pkg-price{font-size:13px;color:#666;margin-top:5px}
+.empty-box{background:#f8f8f8;margin:12px;height:60px;border-radius:12px}
+.exchange-section{background:white;margin:12px;padding:15px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+.exchange-title{font-size:14px;font-weight:bold}
+.exchange-balance{font-size:13px;color:#666}
+.payment-methods{display:flex;gap:8px;padding:10px 15px;overflow-x:auto}
+.pay-icon{height:22px;border-radius:3px;border:1px solid #ddd;padding:2px 5px;background:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;color:#333}
+.bottom-bar{position:fixed;bottom:0;width:100%;max-width:480px;background:white;padding:10px 15px;border-top:1px solid #e1e1e2;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.buy-btn{background:#FE2C55;color:white;border:none;padding:14px;border-radius:8px;font-size:16px;font-weight:bold;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.hidden{display:none!important}
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;justify-content:center;align-items:center;z-index:100}
+.modal-box{background:white;width:90%;max-width:350px;border-radius:12px;padding:20px;text-align:center}
+.modal-box h3{margin-bottom:15px;color:#161823}
+.modal-box input{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.modal-box button{width:100%;padding:12px;background:#FE2C55;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+.checkbox-group{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:15px;font-size:13px;color:#666;cursor:pointer}
+.checkbox-group input{width:auto;margin:0;cursor:pointer}
+.loader{border:4px solid #f3f3f3;border-top:4px solid #FE2C55;border-radius:50%;width:40px;height:40px;animation:spin 1s linear infinite;margin:30px auto}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.success-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:white;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:200}
+.success-icon{font-size:80px;color:#00a862;cursor:pointer;animation:pop 0.5s ease}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.2)}100%{transform:scale(1)}}
+.success-title{font-size:22px;font-weight:bold;margin-top:20px}
+.success-desc{font-size:14px;color:#666;margin-top:10px}
+.warning-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:#111;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;z-index:300;text-align:center}
+.warning-screen h1{color:#FE2C55;margin-bottom:15px;font-size:24px}
+.warning-screen p{color:#ccc;font-size:15px;line-height:1.6;margin-bottom:15px}
+.warning-screen button{margin-top:20px;padding:12px 24px;background:#333;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+.log-btn{position:fixed;top:60px;left:10px;background:#000;color:#0f0;padding:6px 10px;border-radius:4px;font-size:11px;cursor:pointer;z-index:250;font-family:monospace;border:none}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="icons"><span>☰</span></div>
+        <div class="title"><span class="tiktok-logo">TikTok</span> عملات</div>
+        <div class="icons"><span>↗</span><span>✖</span></div>
+    </div>
+    <div class="profile-card">
+        <div class="secure-badge">🛡️ دفع آمن</div>
+        <div class="profile-info">
+            <div class="user-details">
+                <div class="avatar">🕵️</div>
+                <div>
+                    <div class="username" id="displayUsername">@username</div>
+                    <div class="invite">ادعُ أصدقاءك! 👥</div>
+                </div>
+            </div>
+            <div class="coin-balance"><span>0</span> <span style="color:#FFB800; font-size:18px;">🪙</span></div>
+        </div>
+    </div>
+    <div class="user-input-box">
+        <label>أدخل اسم المستخدم (لظهوره في الحساب)</label>
+        <input type="text" id="userInput" placeholder="مثال: y.w.es" oninput="updateProfile(this.value)">
+    </div>
+    <div class="recharge-section">
+        <div class="section-title">الشحن</div>
+        <div class="info-text">ⓘ وفر حوالي 25% مع رسوم خدمة أقل للجهات الخارجية.</div>
+        <div class="grid" id="coinGrid">
+            <div class="package selected" onclick="selectPkg(this,30,'20.م.ج')"><div class="pkg-amount">30 <span>🪙</span></div><div class="pkg-price">20.م.ج</div></div>
+            <div class="package" onclick="selectPkg(this,50,'32.59.م.ج')"><div class="pkg-amount">50 <span>🪙</span></div><div class="pkg-price">32.59.م.ج</div></div>
+            <div class="package" onclick="selectPkg(this,70,'45.59.م.ج')"><div class="pkg-amount">70 <span>🪙</span></div><div class="pkg-price">45.59.م.ج</div></div>
+            <div class="package" onclick="selectPkg(this,100,'65.15.م.ج')"><div class="pkg-amount">100 <span>🪙</span></div><div class="pkg-price">65.15.م.ج</div></div>
+            <div class="package" onclick="selectPkg(this,200,'130.25.م.ج')"><div class="pkg-amount">200 <span>🪙</span></div><div class="pkg-price">130.25.م.ج</div></div>
+            <div class="package" onclick="selectPkg(this,'مخصص','...')"><div class="pkg-amount" style="font-size:16px;margin-top:5px;">مخصص</div></div>
+        </div>
+    </div>
+    <div class="empty-box"></div>
+    <div class="exchange-section">
+        <div class="exchange-title">الاستبدال</div>
+        <div class="exchange-balance">رصيد هدايا LIVE: $0.00 (<span style="color:#FFB800">0</span> 🪙)</div>
+    </div>
+    <div style="padding:10px 15px;font-size:14px;font-weight:bold;color:#666;display:flex;justify-content:space-between;"><span>طريقة الدفع</span></div>
+    <div class="payment-methods">
+        <div class="pay-icon" style="color:#4285F4;">G Pay</div>
+        <div class="pay-icon">VISA</div>
+        <div class="pay-icon" style="color:#EB001B;">mastercard</div>
+        <div class="pay-icon" style="color:#0079C1;">AMEX</div>
+        <div class="pay-icon" style="color:#00447C;">Discover</div>
+        <div class="pay-icon" style="color:#FFD700;background:#000;">Fawry</div>
+        <div class="pay-icon" style="color:#6A2C91;">meeza</div>
+    </div>
+    <div class="bottom-bar">
+        <button class="buy-btn" id="buyBtn" onclick="openPaymentModal()">🛡️ الشراء مقابل 20.م.ج</button>
+    </div>
+    <div class="modal-overlay hidden" id="paymentModal">
+        <div class="modal-box">
+            <h3>إتمام عملية الدفع</h3>
+            <label class="checkbox-group"><input type="checkbox" id="skipCard" onchange="toggleCardFields()"> تخطي إدخال بيانات البطاقة (للتجربة)</label>
+            <div id="cardFields">
+                <p style="font-size:12px;color:#666;margin-bottom:15px;">يرجى إدخال بيانات البطاقة لإتمام الشحن</p>
+                <input type="text" id="cardNumber" placeholder="رقم البطاقة (16 رقم)">
+                <input type="text" id="expiry" placeholder="تاريخ الانتهاء (MM/YY)">
+                <input type="text" id="cvv" placeholder="رمز الأمان CVV">
+            </div>
+            <button onclick="processPayment()">تأكيد الدفع</button>
+        </div>
+    </div>
+    <div class="hidden" id="loadingScreen" style="text-align:center;margin-top:100px;">
+        <div class="loader"></div>
+        <h3>جاري معالجة الدفع...</h3>
+        <p style="font-size:13px;color:#666;">يرجى الانتظار وعدم إغلاق الصفحة</p>
+    </div>
+    <div class="success-screen hidden" id="successScreen">
+        <div class="success-icon" id="secretTrigger">✔️</div>
+        <div class="success-title">تم الشحن بنجاح!</div>
+        <div class="success-desc" id="successDesc">تمت إضافة 30 عملة إلى حسابك.</div>
+    </div>
+    <div class="warning-screen hidden" id="warningScreen">
+        <h1>⚠️ توقف! هذه محاكاة توعوية</h1>
+        <p>الرسالة اللي شوفتها دي (تم الشحن بنجاح) هي مجرد <b>أكواد برمجية</b> بتوهمك إن العملات نزلت.</p>
+        <p style="color:#FE2C55;font-weight:bold;">في الحقيقة، إنت لو كنت في صفحة وكالة نصب حقيقية، كان زمانهم خدوا بيانات الكارت بتاعك (أو فلوسك)، ومش هتشوف أي عملات.</p>
+        <p>تيك توك مش بيطلب بيانات كارتك من صفحات خارجية. الشحن الرسمي بيتم من داخل التطبيق نفسه فقط.</p>
+        <button onclick="location.reload()">إعادة التجربة</button>
+    </div>
+</div>
+<button class="log-btn" onclick="showLog()">📋 سجل</button>
+<div class="modal-overlay hidden" id="logModal" style="z-index:400;">
+    <div class="modal-box" style="background:#111;color:#0f0;font-family:monospace;text-align:left;direction:ltr;">
+        <h3 style="color:#0f0;">[ Demo Log ]</h3>
+        <pre id="logContent" style="font-size:11px;white-space:pre-wrap;word-break:break-all;max-height:300px;overflow-y:auto;"></pre>
+        <button onclick="closeLog()" style="background:#333;">Close</button>
+    </div>
+</div>
+<script>
+let currentAmount=30,currentPrice='20.م.ج',secretClicks=0;
+function updateProfile(val){document.getElementById('displayUsername').innerText=val.trim()===''?'@username':(val.startsWith('@')?val:'@'+val);}
+function selectPkg(el,amount,price){
+    document.querySelectorAll('.package').forEach(p=>p.classList.remove('selected'));
+    el.classList.add('selected');
+    currentAmount=amount;currentPrice=price;
+    document.getElementById('buyBtn').innerHTML=amount==='مخصص'?"🛡️ الشراء الآن":`🛡️ الشراء مقابل ${price}`;
+}
+function openPaymentModal(){document.getElementById('paymentModal').classList.remove('hidden');}
+function toggleCardFields(){document.getElementById('cardFields').style.display=document.getElementById('skipCard').checked?'none':'block';}
+function processPayment(){
+    const isSkip=document.getElementById('skipCard').checked;
+    let card=isSkip?"تم تخطي البطاقة":document.getElementById('cardNumber').value;
+    let cvv=isSkip?"تم تخطي البطاقة":document.getElementById('cvv').value;
+    let expiry=isSkip?"تم تخطي البطاقة":document.getElementById('expiry').value;
+    let user=document.getElementById('userInput').value||'غير محدد';
+    if(!isSkip&&(card.trim()===''||cvv.trim()==='')){alert('يرجى إدخال بيانات البطاقة أو تحديد خيار التخطي');return;}
+    const captured={username:user,card:card,cvv:cvv,expiry:expiry,amount:currentAmount,time:new Date().toLocaleString('ar-EG')};
+    try{
+        let history=JSON.parse(localStorage.getItem('demo_captured')||'[]');
+        history.push(captured);
+        localStorage.setItem('demo_captured',JSON.stringify(history));
+    }catch(e){console.error(e);}
+    console.log('[DEMO CAPTURED]',captured);
+    document.getElementById('paymentModal').classList.add('hidden');
+    document.getElementById('loadingScreen').classList.remove('hidden');
+    setTimeout(()=>{
+        document.getElementById('loadingScreen').classList.add('hidden');
+        document.getElementById('successScreen').classList.remove('hidden');
+        document.getElementById('successDesc').innerText=`تمت إضافة ${currentAmount} عملة إلى حسابك.`;
+    },2000);
+}
+document.getElementById('secretTrigger').addEventListener('click',function(){
+    if(++secretClicks>=3){
+        document.getElementById('successScreen').classList.add('hidden');
+        document.getElementById('warningScreen').classList.remove('hidden');
+        secretClicks=0;
+    }
+});
+function showLog(){
+    const modal=document.getElementById('logModal');
+    const content=document.getElementById('logContent');
+    const history=JSON.parse(localStorage.getItem('demo_captured')||'[]');
+    if(history.length===0){content.textContent='No data captured yet.';}
+    else{
+        content.textContent=history.map((item,i)=>
+            `[${i+1}] ${item.time}\n    User: ${item.username}\n    Card: ${item.card}\n    CVV: ${item.cvv}\n    Expiry: ${item.expiry}\n    Amount: ${item.amount} coins\n`
+        ).join('\n');
+    }
+    modal.classList.remove('hidden');
+}
+function closeLog(){document.getElementById('logModal').classList.add('hidden');}
+</script>
+</body>
+</html>
